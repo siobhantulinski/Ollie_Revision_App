@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+
+<!-- FORCE SAFARI WEB-APP MODE -->
+<meta name='apple-mobile-web-app-capable' content='yes'>
+<meta name='apple-mobile-web-app-status-bar-style' content='black'>
+<meta name='apple-mobile-web-app-title' content="Ollie's Revision">
+
+<style>
+body{font-family:Arial;padding:20px;}
+.details{margin-bottom:15px;border:1px solid #ccc;border-radius:6px}
+.summary{padding:12px;font-size:18px;font-weight:bold;cursor:pointer;background:#f2f2f2;border-radius:6px}
+.entry{margin:10px;padding:8px;border-radius:6px;display:flex;align-items:center;gap:10px}
+.time{font-weight:bold;margin-right:6px}
+#bar{width:100%;height:20px;background:#ddd;border-radius:10px;margin-bottom:20px}
+#fill{height:100%;width:0%;background:#4caf50;border-radius:10px}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4caf50">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>
+function save(){
+  let boxes=document.querySelectorAll('input[type=checkbox]');
+  boxes.forEach((b,i)=>localStorage.setItem('ollie'+i,b.checked));
+  update();
+}
+function load(){
+  let boxes=document.querySelectorAll('input[type=checkbox]');
+  boxes.forEach((b,i)=>{
+    if(localStorage.getItem('ollie'+i)==='true'){b.checked=true}
+  });
+  update();
+}
+function update(){
+  let boxes=document.querySelectorAll('input[type=checkbox]');
+  let total=boxes.length;
+  let checked=[...boxes].filter(b=>b.checked).length;
+  let pct=Math.round(checked/total*100);
+  document.getElementById('fill').style.width=pct+'%';
+}
+</script>
+
+</head>
+<body onload='load()' oninput='save()'>
+
+<h1>Ollie's Revision Timetable</h1>
+<div id='bar'><div id='fill'></div></div>
+
+<!-- ✅ WEEK ONE -->
+<details class='details'>
+  <summary class='summary'>Easter Holidays Week One</summary>
+
+  <!-- Monday -->
+  <details class='details'><summary class='summary'>Monday</summary>
+    <label class='entry' style='background:#ffcccc'><input type='checkbox'> <span class='time'>09:30 to 10:30</span>Maths</label>
+    <label class='entry' style='background:#ffe6cc'><input type='checkbox'> <span class='time'>10:45 to 11:45</span>English Literature</label>
+    <label class='entry' style='background:#ccffcc'><input type='checkbox'> <span class='time'>11:45 to 12:45</span>Biology</label>
+    <label class='entry' style='background:#ffccf2'><input type='checkbox'> <span class='time'>13:45 to 14:45</span>Design Technology</label>
+    <label class='entry' style='background:#ccf2ff'><input type='checkbox'> <span class='time'>15:00 to 16:00</span>PE</label>
+  </details>
+
+  <!-- Tuesday -->
+  <details class='details'><summary class='summary'>Tuesday</summary>
+    <label class='entry' style='background:#ffcccc'><input type='checkbox'> <span class='time'>09:30 to 10:30</span>Maths</label>
+    <label class='entry' style='background:#cce0ff'><input type='checkbox'> <span class='time'>10:45 to 11:45</span>Chemistry</label>
+    <label class='entry' style='background:#ffffcc'><input type='checkbox'> <span class='time'>11:45 to 12:45</span>English Language</label>
+    <label class='entry' style='background:#e0ccff'><input type='checkbox'> <span class='time'>13:45 to 14:45</span>Physics</label>
+    <label class='entry' style='background:#ffccf2'><input type='checkbox'> <span class='time'>15:00 to 16:00</span>Design Technology</label>
+  </details>
+
+  <!-- Wednesday -->
+  <details class='details'><summary class='summary'>Wednesday</summary>
+    <label class='entry' style='background:#ffe6cc'><input type='checkbox'> <span class='time'>09:30 to 10:30</span>English Literature</label>
+    <label class='entry' style='background:#ffcccc'><input type='checkbox'> <span class='time'>10:45 to 11:45</span>Maths</label>
+    <label class='entry' style='background:#e6e6e6'><input type='checkbox'> <span class='time'>11:45 to 12:45</span>Geography</label>
+    <label class='entry' style='background:#ccffcc'><input type='checkbox'> <span class='time'>13:45 to 14:45</span>Biology</label>
+    <label class='entry' style='background:#fff2cc'><input type='checkbox'> <span class='time'>15:00 to 16:00</span>French</label>
+  </details>
+
+  <!-- Thursday -->
+  <details class='details'><summary class='summary'>Thursday</summary>
+    <label class='entry' style='background:#ffcccc'><input type='checkbox'> <span class='time'>09:30 to 10:30</span>Maths</label>
+    <label class='entry' style='background:#e0ccff'><input type='checkbox'> <span class='time'>10:45 to 11:45</span>Physics</label>
+    <label class='entry' style='background:#ffffcc'><input type='checkbox'> <span class='time'>11:45 to 12:45</span>English Language</label>
+    <label class='entry' style='background:#ffccf2'><input type='checkbox'> <span class='time'>13:45 to 14:45</span>Design Technology</label>
+    <label class='entry' style='background:#ccf2ff'><input type='checkbox'> <span class='time'>15:00 to 16:00</span>PE</label>
+  </details>
+
+  <!-- Friday -->
+  <details class='details'><summary class='summary'>Friday</summary>
+    <label class='entry' style='background:#cce0ff'><input type='checkbox'> <span class='time'>09:30 to 10:30</span>Chemistry</label>
+    <label class='entry' style='background:#ffe6cc'><input type='checkbox'> <span class='time'>10:45 to 11:45</span>English Literature</label>
+    <label class='entry' style='background:#fff2cc'><input type='checkbox'> <span class='time'>11:45 to 12:45</span>French</label>
+    <label class='entry' style='background:#ffcccc'><input type='checkbox'> <span class='time'>13:45 to 14:45</span>Maths</label>
+    <label class='entry' style='background:#e6e6e6'><input type='checkbox'> <span class='time'>15:00 to 16:00</span>Geography</label>
+  </details>
+
+  <!-- Saturday -->
+  <details class='details'><summary class='summary'>Saturday</summary>
+    <label class='entry' style='background:#ffcccc'><input type='checkbox'> <span class='time'>09:30 to 10:30</span>Maths</label>
+    <label class='entry' style='background:#ccffcc'><input type='checkbox'> <span class='time'>10:45 to 11:45</span>Biology</label>
+    <label class='entry' style='background:#ffe6cc'><input type='checkbox'> <span class='time'>11:45 to 12:45</span>English Literature</label>
+    <!-- No afternoon sessions listed -->
+  </details>
+
+  <!-- Sunday -->
+  <details class='details'><summary class='summary'>Sunday</summary>
+    <label class='entry' style='background:#e0ccff'><input type='checkbox'> <span class='time'>09:30 to 10:30</span>Physics</label>
+    <label class='entry' style='background:#ffccf2'><input type='checkbox'> <span class='time'>10:45 to 11:45</span>Design Technology</label>
+    <label class='entry' style='background:#e6e6e6'><input type='checkbox'> <span class='time'>11:45 to 12:45</span>Geography</label>
+  </details>
+
+</details>
+
+<!-- ✅ WEEK TWO -->
+<details class='details'>
+  <summary class='summary'>Easter Holidays Week Two</summary>
+
+  <!-- Monday -->
+  <details class='details'><summary class='summary'>Monday</summary>
+    <label class='entry' style='background:#ffcccc'><input type='checkbox'> <span class='time'>09:30 to 10:30</span>Maths</label>
+    <label class='entry' style='background:#ccffcc'><input type='checkbox'> <span class='time'>10:45 to 11:45</span>Biology</label>
+    <label class='entry' style='background:#ffffcc'><input type='checkbox'> <span class='time'>11:45 to 12:45</span>English Language</label>
+    <label class='entry' style='background:#ffccf2'><input type='checkbox'> <span class='time'>13:45 to 14:45</span>Design Technology</label>
+    <label class='entry' style='background:#fff2cc'><input type='checkbox'> <span class='time'>15:00 to 16:00</span>French</label>
+  </details>
+
+  <!-- Tuesday -->
+  <details class='details'><summary class='summary'>Tuesday</summary>
+    <label class='entry' style='background:#e0ccff'><input type='checkbox'> <span class='time'>09:30 to 10:30</span>Physics</label>
+    <label class='entry' style='background:#ffcccc'><input type='checkbox'> <span class='time'>10:45 to 11:45</span>Maths</label>
+    <label class='entry' style='background:#ffe6cc'><input type='checkbox'> <span class='time'>11:45 to 12:45</span>English Literature</label>
+    <label class='entry' style='background:#ccf2ff'><input type='checkbox'> <span class='time'>13:45 to 14:45</span>PE</label>
+    <label class='entry' style='background:#cce0ff'><input type='checkbox'> <span class='time'>15:00 to 16:00</span>Chemistry</label>
+  </details>
+
+  <!-- Wednesday -->
+  <details class='details'><summary class='summary'>Wednesday</summary>
+    <label class='entry' style='background:#ffcccc'><input type='checkbox'> <span class='time'>09:30 to 10:30</span>Maths</label>
+    <label class='entry' style='background:#fff2cc'><input type='checkbox'> <span class='time'>10:45 to 11:45</span>French</label>
+    <label class='entry' style='background:#ffccf2'><input type='checkbox'> <span class='time'>11:45 to 12:45</span>Design Technology</label>
+    <label class='entry' style='background:#e0ccff'><input type='checkbox'> <span class='time'>13:45 to 14:45</span>Physics</label>
+    <label class='entry' style='background:#e6e6e6'><input type='checkbox'> <span class='time'>15:00 to 16:00</span>Geography</label>
+  </details>
+
+  <!-- Thursday -->
+  <details class='details'><summary class='summary'>Thursday</summary>
+    <label class='entry' style='background:#ffe6cc'><input type='checkbox'> <span class='time'>09:30 to 10:30</span>English Literature</label>
+    <label class='entry' style='background:#ccffcc'><input type='checkbox'> <span class='time'>10:45 to 11:45</span>Biology</label>
+    <label class='entry' style='background:#ffcccc'><input type='checkbox'> <span class='time'>11:45 to 12:45</span>Maths</label>
+    <label class='entry' style='background:#ffccf2'><input type='checkbox'> <span class='time'>13:45 to 14:45</span>Design Technology</label>
+    <label class='entry' style='background:#ccf2ff'><input type='checkbox'> <span class='time'>15:00 to 16:00</span>PE</label>
+  </details>
+
+  <!-- Friday -->
+  <details class='details'><summary class='summary'>Friday</summary>
+    <label class='entry' style='background:#cce0ff'><input type='checkbox'> <span class='time'>09:30 to 10:30</span>Chemistry</label>
+    <label class='entry' style='background:#ffffcc'><input type='checkbox'> <span class='time'>10:45 to 11:45</span>English Language</label>
+    <label class='entry' style='background:#fff2cc'><input type='checkbox'> <span class='time'>11:45 to 12:45</span>French</label>
+    <label class='entry' style='background:#ffcccc'><input type='checkbox'> <span class='time'>13:45 to 14:45</span>Maths</label>
+    <label class='entry' style='background:#e6e6e6'><input type='checkbox'> <span class='time'>15:00 to 16:00</span>Geography</label>
+  </details>
+
+  <!-- Saturday -->
+  <details class='details'><summary class='summary'>Saturday</summary>
+    <label class='entry' style='background:#ffcccc'><input type='checkbox'> <span class='time'>09:30 to 10:30</span>Maths</label>
+    <label class='entry' style='background:#ccffcc'><input type='checkbox'> <span class='time'>10:45 to 11:45</span>Biology</label>
+    <label class='entry' style='background:#ffe6cc'><input type='checkbox'> <span class='time'>11:45 to 12:45</span>English Literature</label>
+  </details>
+
+  <!-- Sunday -->
+  <details class='details'><summary class='summary'>Sunday</summary>
+    <label class='entry' style='background:#e0ccff'><input type='checkbox'> <span class='time'>09:30 to 10:30</span>Physics</label>
+    <label class='entry' style='background:#ffccf2'><input type='checkbox'> <span class='time'>10:45 to 11:45</span>Design Technology</label>
+    <label class='entry' style='background:#e6e6e6'><input type='checkbox'> <span class='time'>11:45 to 12:45</span>Geography</label>
+  </details>
+
+</details>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body>
+</html>
+
